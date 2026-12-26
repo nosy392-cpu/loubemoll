@@ -17,6 +17,8 @@ jobs:
           channel: stable
       - name: Créer le dossier Android
         run: flutter create . --platforms=android --project-name loubemol --org com.nosy
+      - name: Autoriser Internet
+        run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><application|' android/app/src/main/AndroidManifest.xml
       - name: Télécharger la police Cinzel
         run: |
           mkdir -p assets/fonts
